@@ -1,6 +1,7 @@
 import {
   ShieldCheck,
   QrCode,
+  Link2,
   AtSign,
   MessageSquareWarning,
   ArrowRight,
@@ -26,26 +27,33 @@ export default function IntroPage({ onStart }) {
       cta: "Open QR Scanner",
     },
     {
+      icon: Link2,
+      title: "Suspicious Link Checker",
+      desc: "Paste any shortened or unknown URL to safely inspect redirects, page title, and threat score before opening it.",
+      action: () => onStart("link"),
+      cta: "Inspect Link",
+    },
+    {
       icon: AtSign,
       title: "Email ID Verifier",
       desc: "Spot spoofed sender domains, lookalike typos (like gmai1.com), and suspicious free email headers used in banking scams.",
-      action: () => onStart("id"),
+      action: () => onStart("email"),
       cta: "Check Email ID",
     },
     {
       icon: MessageSquareWarning,
       title: "Message Analyzer",
       desc: "Paste SMS, WhatsApp texts, or email bodies to detect panic/urgency words, fake KYC deadlines, and hidden phishing links.",
-      action: () => onStart("msg"),
+      action: () => onStart("message"),
       cta: "Analyze Message",
     },
   ];
 
   const steps = [
-    { num: "01", title: "Input", desc: "Upload a QR, use live camera, or try sample data." },
-    { num: "02", title: "Inspect", desc: "Scans URLs, UPI tags, domains & urgency patterns." },
+    { num: "01", title: "Input", desc: "Upload a QR, paste a link, use live camera, or try sample data." },
+    { num: "02", title: "Inspect", desc: "Scans URLs, redirects, UPI tags, domains & urgency patterns." },
     { num: "03", title: "Score", desc: "Clear threat rating: Safe, Suspicious, or High Risk." },
-    { num: "04", title: "Act Safely", desc: "Use Copy Safely instead of opening risky links directly." },
+    { num: "04", title: "Act Safely", desc: "Inspect safely instead of opening risky links directly." },
   ];
 
   return (
@@ -67,8 +75,9 @@ export default function IntroPage({ onStart }) {
           </div>
           <nav className="landing-links">
             <button onClick={() => onStart("qr")}>QR Check</button>
-            <button onClick={() => onStart("id")}>ID Check</button>
-            <button onClick={() => onStart("msg")}>Message</button>
+            <button onClick={() => onStart("link")}>Link Check</button>
+            <button onClick={() => onStart("email")}>ID Check</button>
+            <button onClick={() => onStart("message")}>Message</button>
             <button onClick={() => onStart("history")}>History</button>
           </nav>
           <button className="primary-btn landing-nav-cta" onClick={() => onStart("qr")}>
@@ -82,24 +91,24 @@ export default function IntroPage({ onStart }) {
         <div className="hero-left">
           <div className="status-pill">
             <span className="pulse-dot" />
-            100% BROWSER-SIDE • ZERO DATA UPLOAD
+            QR • LINK • EMAIL • MESSAGE GUARD
           </div>
           <h1 className="hero-title">
             Scan Before You Trust. <span>Stop Scams</span> Before They Strike.
           </h1>
           <p className="hero-subtitle">
-            QR Shield inspects QR codes, spoofed email IDs, and suspicious SMS/WhatsApp messages directly inside your browser—fast, private, and built for everyday safety.
+            QR Shield inspects QR codes, suspicious links, spoofed email IDs, and SMS/WhatsApp messages—fast, private, and built for everyday safety.
           </p>
           <div className="hero-actions">
             <button className="primary-btn intro-cta" onClick={() => onStart("qr")}>
               Launch QR Scanner <ArrowRight size={18} />
             </button>
-            <button className="secondary-btn" onClick={() => onStart("msg")}>
-              Try Message Check
+            <button className="secondary-btn" onClick={() => onStart("link")}>
+              Check a Link
             </button>
           </div>
           <div className="hero-trust-row">
-            <span><Lock size={15} /> Local Privacy</span>
+            <span><Lock size={15} /> Safe Inspection</span>
             <span><Zap size={15} /> Instant Threat Score</span>
             <span><Eye size={15} /> UPI & Link Guard</span>
           </div>
@@ -142,13 +151,13 @@ export default function IntroPage({ onStart }) {
         </div>
       </section>
 
-      {/* Core Tools: 3-Column Horizontal Grid */}
+      {/* Core Tools: 4-Column Horizontal Grid */}
       <section className="landing-section">
         <div className="section-head">
           <span className="section-label">DEFENSE TOOLS</span>
           <h2>Everything You Need to Verify Safely</h2>
         </div>
-        <div className="landing-grid-3">
+        <div className="landing-grid-4">
           {features.map((f, i) => {
             const Icon = f.icon;
             return (
@@ -186,6 +195,7 @@ export default function IntroPage({ onStart }) {
           ))}
         </div>
       </section>
+
       {/* Real-World Cyber Crime & Suspicious Message Awareness Gallery */}
       <section className="landing-section">
         <div className="section-head">
@@ -263,7 +273,7 @@ export default function IntroPage({ onStart }) {
             <ul>
               <li>Check the payee name and amount before entering your UPI PIN.</li>
               <li>Verify sender domains after the "@" symbol in bank emails.</li>
-              <li>Use QR Shield's <strong>Copy Safely</strong> button to inspect links.</li>
+              <li>Use QR Shield's <strong>Link Check</strong> to inspect shortened links before opening.</li>
             </ul>
           </div>
           <div className="awareness-card">
